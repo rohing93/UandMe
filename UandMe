@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Proposal for Sneha 💕</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      min-height: 100vh;
+      background: #0f001a;
+      color: #fff0f5;
+      overflow-x: hidden;
+    }
+
+    /* ─── PAGE 1 ─── */
+    #page1 {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      padding: 20px 15px;
+      text-align: center;
+    }
+
+    .falling-hearts {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      overflow: hidden;
+    }
+
+    .heart {
+      position: absolute;
+      font-size: 1.8rem;
+      color: #ff4d6d;
+      user-select: none;
+      animation: fall linear forwards;
+      will-change: transform;
+    }
+
+    @keyframes fall {
+      to {
+        transform: translateY(120vh) rotate(900deg);
+      }
+    }
+
+    h1 {
+      font-size: clamp(2rem, 7vw, 4rem);
+      line-height: 1.3;
+      margin-bottom: 3rem;
+      z-index: 5;
+      text-shadow: 0 0 25px rgba(255, 105, 180, 0.7);
+    }
+
+    .btn-wrapper {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2.5rem;
+      justify-content: center;
+      align-items: center;
+      max-width: 95%;
+      z-index: 10;
+    }
+
+    button {
+      font-size: 1.4rem;
+      font-weight: 600;
+      padding: 1.1rem 2.6rem;
+      border: none;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.35s ease;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    }
+
+    #yesBtn {
+      background: #4caf50;
+      color: white;
+      min-width: 220px;
+    }
+
+    #noBtn {
+      background: #e53935;
+      color: white;
+      min-width: 180px;
+    }
+
+    #yesBtn.grow {
+      transform: scale(var(--scale, 1));
+      padding: calc(1.1rem * var(--scale, 1)) calc(2.6rem * var(--scale, 1));
+      font-size: calc(1.4rem * var(--scale, 1));
+      box-shadow: 0 15px 45px rgba(76,175,80,0.5);
+    }
+
+    #noBtn {
+      transition: opacity 0.6s ease, transform 0.5s ease;
+    }
+
+    #noBtn.hidden {
+      opacity: 0;
+      transform: scale(0.3);
+      pointer-events: none;
+    }
+
+    /* ─── PAGE 2 ─── */
+    #page2 {
+      display: none;
+      background: linear-gradient(135deg, #fff0f5, #ffe4e9);
+      color: #2d1b24;
+      min-height: 100vh;
+      padding: 20px;
+    }
+
+    .card {
+      width: 100%;
+      max-width: 1000px;
+      margin: 0 auto;
+      background: white;
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: 0 20px 70px rgba(0,0,0,0.15);
+      display: flex;
+      flex-direction: column;
+    }
+
+    @media (min-width: 768px) {
+      .card {
+        flex-direction: row;
+        min-height: 75vh;
+      }
+    }
+
+    .left {
+      flex: 1;
+      min-height: 400px;
+      background: linear-gradient(rgba(0,0,0,0.35), rgba(0,0,0,0.2)),
+                  url('https://images.unsplash.com/photo-1519741497674-611481863552?w=1200') center/cover;
+    }
+
+    .right {
+      flex: 1.2;
+      padding: 3.5rem 2.5rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .right h2 {
+      color: #c2185b;
+      font-size: clamp(2.2rem, 5.5vw, 3.6rem);
+      margin-bottom: 1.8rem;
+    }
+
+    .right p {
+      font-size: 1.25rem;
+      line-height: 1.7;
+      color: #424242;
+    }
+
+    #showFace {
+      margin-top: 2.5rem;
+      background: #d81b60;
+      color: white;
+      font-size: 1.35rem;
+      padding: 1.2rem 3rem;
+      border: none;
+      border-radius: 999px;
+      cursor: pointer;
+      align-self: flex-start;
+      box-shadow: 0 12px 35px rgba(216,27,96,0.4);
+    }
+
+    #showFace:hover {
+      background: #f06292;
+      transform: translateY(-3px);
+    }
+
+    /* Confetti */
+    .confetti-piece {
+      position: fixed;
+      width: 10px;
+      height: 10px;
+      border-radius: 3px;
+      pointer-events: none;
+      z-index: 9999;
+      animation: confetti linear forwards;
+    }
+
+    @keyframes confetti {
+      to {
+        transform: translateY(120vh) rotate(1800deg);
+      }
+    }
+  </style>
+</head>
+<body>
+
+<div id="page1">
+  <div class="falling-hearts" id="heartsContainer"></div>
+
+  <h1>Sneha, Will u be mine till the eternity? 😭👉👈</h1>
+
+  <div class="btn-wrapper">
+    <button id="yesBtn">Yes off-course ❤️</button>
+    <button id="noBtn">No 😏</button>
+  </div>
+</div>
+
+<div id="page2">
+  <div class="card">
+    <div class="left"></div>
+    <div class="right">
+      <h2>💍 Forever is Ours 💍</h2>
+      <p>
+        From now onwards, U r oficially mine forever ❤️.<br><br>
+        Wear this 💍 of my name in ur ring finger,<br>
+        Congratulations we r oficially engaged now and this bond can never be broken.<br><br>
+        Now that u r oficially mine, show me ur face 😭😭😭🙏🙏
+      </p>
+      <button id="showFace">Show me your beautiful face 🥹💕</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// Falling hearts
+function createHeart() {
+  const heart = document.createElement('div');
+  heart.className = 'heart';
+  heart.textContent = '❤️';
+  heart.style.left = Math.random() * 100 + 'vw';
+  heart.style.animationDuration = (6 + Math.random() * 8) + 's';
+  heart.style.opacity = 0.7 + Math.random() * 0.3;
+  document.getElementById('heartsContainer').appendChild(heart);
+  setTimeout(() => heart.remove(), 16000);
+}
+
+setInterval(createHeart, 350);
+
+// Button logic
+const yesBtn = document.getElementById('yesBtn');
+const noBtn  = document.getElementById('noBtn');
+const page1  = document.getElementById('page1');
+const page2  = document.getElementById('page2');
+
+const noMessages = [
+  "r u sure?",
+  "Really? 🥺",
+  "Mera dil mat todo na yar 🥲",
+  "Ab maan bhi jao na 🙏",
+  "Ab haa bol do na 😭"
+];
+
+let stage = 0;
+let scale = 1;
+
+noBtn.addEventListener('click', () => {
+  if (stage < noMessages.length) {
+    noBtn.textContent = noMessages[stage];
+    stage++;
+  }
+
+  scale += 0.38;
+  yesBtn.style.setProperty('--scale', scale);
+  yesBtn.classList.add('grow');
+
+  // Final step - hide No, make Yes really dominant
+  if (stage >= noMessages.length) {
+    setTimeout(() => {
+      noBtn.classList.add('hidden');
+    }, 300);
+  }
+});
+
+yesBtn.addEventListener('click', () => {
+  page1.style.display = 'none';
+  page2.style.display = 'flex';
+  triggerConfetti();
+});
+
+// Confetti
+function triggerConfetti() {
+  const colors = ['#ff4757','#ff6b81','#ff9ff3','#54a0ff','#5f27cd','#1dd1a1'];
+
+  for (let i = 0; i < 200; i++) {
+    const piece = document.createElement('div');
+    piece.className = 'confetti-piece';
+    piece.style.left = Math.random() * 100 + 'vw';
+    piece.style.background = colors[Math.floor(Math.random() * colors.length)];
+    piece.style.animationDuration = (2 + Math.random() * 4) + 's';
+    piece.style.animationDelay = Math.random() * 1.2 + 's';
+    document.body.appendChild(piece);
+
+    setTimeout(() => piece.remove(), 7000);
+  }
+}
+
+// Optional cute action on "show face"
+document.getElementById('showFace').addEventListener('click', () => {
+  alert("Awww my forever person! 🥹💖 Send your cutest pic right now na pleeease 😭🙏");
+});
+</script>
+</body>
+</html>
